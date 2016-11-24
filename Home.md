@@ -6,8 +6,8 @@
 
 ----
 
-See **https://github.com/nids-io/ampt-manager/wiki/AMPT** for more information
-on the AMPT framework and the problems it solves.
+See **[AMPT][ampt_wiki_about]** for more information on the AMPT framework and
+the problems it solves.
 
 ## ampt-generator
 
@@ -32,5 +32,6 @@ Continue to [[Installation]] for information on setup.
 [ampt_generator]: https://github.com/nids-io/ampt-generator
 [ampt_manager]: https://github.com/nids-io/ampt-manager
 [ampt_monitor]: https://github.com/nids-io/ampt-monitor
+[ampt_wiki_about]: https://github.com/nids-io/ampt-manager/wiki/AMPT
 [alpha]: http://www.mememaker.net/static/images/memes/4455837.jpg  "This is alpha!"
 
