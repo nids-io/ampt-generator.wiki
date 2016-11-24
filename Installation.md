@@ -64,6 +64,9 @@ Use the `ampt-rulegen` command to output an rule that can be used on NIDS sensor
     $ ampt-rulegen
     alert ip any any -> any any (msg:"NIDS HEALTH MONITORING"; content:"|30633536663939622d636636362d343637392d396265322d3362363338346332373538362e4e4944535f4845414c54485f434845434b|"; fast_pattern:only; reference:url,github.com/nids-io/ampt-generator; sid:3900001; rev:1;)
 
+Add this IDS rule to any Snort or Suricata sensors that are inspecting traffic
+for AMPT Monitored Segments.
+
 
 [suricata]: https://suricata-ids.org/  "Suricata free and open source, mature, fast and robust network threat detection engine"
 [snort]: https://www.snort.org/  "Snort open source intrusion prevention system"
