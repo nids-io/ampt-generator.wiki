@@ -33,5 +33,5 @@ Continue to [[Installation]] for information on setup.
 [ampt_manager]: https://github.com/nids-io/ampt-manager
 [ampt_monitor]: https://github.com/nids-io/ampt-monitor
 [ampt_wiki_about]: https://github.com/nids-io/ampt-manager/wiki/AMPT
-[alpha]: http://www.mememaker.net/static/images/memes/4455837.jpg  "This is alpha!"
+[alpha]: https://i.imgur.com/cSsdgkp.jpg  "This is alpha!"
 
