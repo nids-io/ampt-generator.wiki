@@ -72,7 +72,7 @@ HMAC key (auth key) for the instance. Additional configuration options may be
 present to override default values.
 
 A sample configuration file is available in the `conf/` directory at the root
-of the source distribution (`conf/ampt-generator.conf.sample). This can be
+of the source distribution (`conf/ampt-generator.conf.sample`). This can be
 copied into the desired path as `ampt-generator.conf` and edited to taste.
 Permissions on the configuration file should be restricted to limit disclosure
 of the auth key. If running a simple "local" instance on the same system as
@@ -81,15 +81,14 @@ ampt-manager, very little configuration is required.
 A minimal configuration file can be created using the following command as an
 example (requires Python 3.6+):
 
-    $ python3 -c "import secrets; print(\"HMAC_KEY='{}'\".format(secrets.token_hex()))" \
-        | sudo tee /etc/ampt-generator.conf
+    $ python3 -c "import secrets; print(\"HMAC_KEY='{}'\".format(secrets.token_hex()))" | sudo tee /etc/ampt-generator.conf
 
 Options that may be useful in configuration files:
 
 - **LISTEN_ADDRESS**: Listen address for the API server. The default
   configuration binds the server to _localhost_, so this option may be set to
   _0.0.0.0_ and used to allow ampt-generator's API service to be accessed by
-  remote clients.
+  remote managers.
 - **LISTEN_PORT**: Listen port for the API server.
 - **DB_PATH**: Path to the counter database file. This file is required to
   store and read the last seen counter value to provide replay protection for
