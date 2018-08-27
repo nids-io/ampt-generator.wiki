@@ -123,7 +123,9 @@ to deploy the instance behind a standard web server like Apache or Nginx.
      * Running on http://127.0.0.1:5000/ (Press CTRL+C to quit)
 
 By default the server binds to the loopback address, which is useful for
-testing or for use as a local probe generator on an AMPT Manager.
+testing or for use as a local probe generator on an AMPT Manager. When the
+AMPT Manager is a remote client, AMPT Generator should be configured to
+listen on an address reachable over the network.
 
 It is sometimes useful to enable debug logging to see detailed operation and
 handling of inbound requests from the AMPT Manager:
