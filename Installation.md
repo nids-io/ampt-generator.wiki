@@ -119,7 +119,7 @@ After the configuration file is in place, the server may be started.
 ampt-generator is designed to enable one-command startup, with no requirement
 to deploy the instance behind a standard web server like Apache or Nginx.
 
-    $ sudo ampt-server
+    $ sudo ampt-generator
      * Running on http://127.0.0.1:5000/ (Press CTRL+C to quit)
 
 By default the server binds to the loopback address, which is useful for
@@ -131,7 +131,7 @@ It is sometimes useful to enable debug logging to see detailed operation and
 handling of inbound requests from the AMPT Manager:
 
 ```
-$ sudo ~/venv.d/ampt-generator/bin/ampt-server -l debug
+$ sudo ~/venv.d/ampt-generator/bin/ampt-generator -l debug
 2017-09-26 00:37:43,365: MainProcess (pid: 33457) - ampt-generator running on Python 3.6.2 using Scapy 3.0.0
 2017-09-26 00:37:43,366: MainProcess (pid: 33457) - loaded configuration from file /etc/ampt-generator.conf
 2017-09-26 00:37:43,366: MainProcess (pid: 33457) - configured logging at level: DEBUG
