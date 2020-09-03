@@ -1,51 +1,43 @@
 ## Requirements
-
 ampt-generator currently requires Python 3 and has been tested on Python
-3.5.2 and 3.6.2. Support for Python 2 is *not* currently planned for the future.
+3.5.2 and 3.6.2.
 
 ### Scapy support
-
-A key dependency of ampt-generator currently is the Scapy packet crafting
-library. The package relies on the [scapy3k][scapy3k] fork for compatibility
-with Python 3 and other improvements. Scapy has library dependencies that
-should be available before proceeding with ampt-generator installation. On
-many platforms, it is easiest (and recommended) to first install the Scapy
-package from your target OS to correctly install dependencies properly. The
-Scapy Python module will then be installed during ampt-generator installation.
+A key dependency of ampt-generator is the Scapy packet crafting
+library. The package previously relied on the [scapy3k][scapy3k] fork for
+compatibility with Python 3 and other improvements, but now uses
+[secdev/scapy][secdev_scapy]. Scapy has library dependencies that should be
+available before proceeding with ampt-generator installation. On many
+platforms, it is easiest (and recommended) to first install the Scapy package
+from your target OS to correctly install dependencies properly. The Scapy
+Python module will then be installed during ampt-generator installation.
 
 ### Environment
-
 It is recommended to install ampt-generator into a Python virtual environment
-(virtualenv). In Python 3.5, the following example works (place the virtual
+(virtualenv). In Python 3, the following example works (place the virtual
 environment where desired, in this example we use `~/venv.d/ampt-generator`):
 
     mkdir -p ~/venv.d
     python3 -m venv ~/venv.d/ampt-generator
-    . ~/venv.d/ampt-generator/bin/activate
 
-The remainder of setup is completed within the virtual environment. To exit
-the virtualenv, use the `deactivate` command.
-
+## Setup
 The preferred installation method is to use Pip. ampt-generator uses
 [Flask][flask] and a few other libraries; all of these will be installed
 automatically.
 
-## Setup
-
 Install ampt-generator from PyPI:
 
-    pip install ampt-generator
+    ~/venv.d/ampt-generator/bin/pip install ampt-generator
 
 Or, install from a Git checkout:
 
     git clone https://github.com/nids-io/ampt-generator.git
     cd ampt-generator
-    pip install .
+    ~/venv.d/ampt-generator/bin/pip install .
 
 This installs ampt-generator into the virtualenv. 
 
 ## Running AMPT Probe Generator
-
 ampt-generator may be run as a privileged user (root on most platforms), which
 is convenient for launching at startup. However ampt-generator does not
 require superuser privileges and maybe run as a lower-privileged user as long
@@ -63,7 +55,6 @@ able to access the counter database (the file is created automatically at
 runtime if not found, and ownership/permissions set appropriately).
 
 ### Configuration
-
 ampt-generator is preconfigured with reasonable default values for most
 configuration options. Most important options can be provided on the command
 line or read from a config file; command line options override configuration
@@ -108,13 +99,11 @@ Options that may be useful in configuration files:
   whether similar output is logged to a file).
 
 #### AMPT manager
-
 The listening address (DNS hostname or IP address) and port and auth key (HMAC
 key) of the generator should be set in the respective Probe Generator
 configuration in the [AMPT Manager][ampt_manager].
 
 ### Starting server
-
 After the configuration file is in place, the server may be started.
 ampt-generator is designed to enable one-command startup, with no requirement
 to deploy the instance behind a standard web server like Apache or Nginx.
@@ -152,7 +141,6 @@ $ sudo ~/venv.d/ampt-generator/bin/ampt-generator -l debug
 ```
 
 ### IDS rule output
-
 Use the `ampt-rulegen` command to output an rule that can be used on NIDS
 sensors (Suricata, Snort) to alert on healthcheck packets for monitored
 segments.
@@ -170,6 +158,7 @@ for AMPT Monitored Segments.
 [peewee]: http://docs.peewee-orm.com/en/latest/  "Peewee is a simple and small ORM"
 [cryptography]: https://cryptography.io/en/latest/  "Python library which exposes cryptographic recipes and primitives"
 [scapy3k]: https://github.com/phaethon/scapy  "Network packet and pcap file crafting/sniffing/manipulation/visualization security tool (based on scapy) with python3 compatibility"
+[secdev_scapy]: https://github.com/secdev/scapy "Powerful Python-based interactive packet manipulation program and library"
 [ampt_manager]: https://github.com/nids-io/ampt-manager  "Management service for the AMPT passive network tools monitor"
 [ampt_generator]: https://github.com/nids-io/ampt-generator  "Healthcheck packet generator for the AMPT passive network tools monitor"
 [ampt_monitor]: https://github.com/nids-io/ampt-monitor  "Sensor alert monitor core package for the AMPT passive network tools monitor"
